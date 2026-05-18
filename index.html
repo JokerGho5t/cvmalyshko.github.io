@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CV - Maxim Malyshko</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0fcfc', 100: '#def9f9', 200: '#bdf1f2', 300: '#8be5e7', 400: '#4fd3d7', 500: '#139a9c', 600: '#107c7f', 900: '#134142' },
+                        slate: { 50: '#f8fafc', 100: '#f1f5f9', 800: '#1e293b', 900: '#0f172a' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite alternate',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(30px, -30px) scale(1.05)' },
+                            '100%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            background-color: #f6fcfc; 
+            color: #1e293b; 
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism for main cards */
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(19, 154, 156, 0.1);
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.03);
+            border-radius: 1.25rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #139a9c; }
+
+        /* Smooth fade-in animation */
+        .fade-in { animation: fadeIn 0.3s ease-in forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- ФОНОВЫЕ АНИМАЦИИ (Blobs) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-cyan-200/40 rounded-full mix-blend-multiply filter blur-[100px] animate-blob"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] bg-teal-100/40 rounded-full mix-blend-multiply filter blur-[100px] animate-blob" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row gap-8 min-h-screen relative z-10">
+
+        <!-- ========================================== -->
+        <!-- LEFT SIDEBAR: PROFILE CARD -->
+        <!-- ========================================== -->
+        <aside class="w-full lg:w-1/3 xl:w-1/4 flex-shrink-0">
+            <div class="liquid-glass p-8 sticky top-8 flex flex-col relative min-h-[500px]">
+                
+                <!-- TOP HEADER: Avatar + Language Toggle -->
+                <div class="flex justify-between items-start w-full mb-6">
+                    <!-- Avatar -->
+                    <div class="w-28 h-28 rounded-3xl bg-[#e6f7f7] flex items-center justify-center text-brand-500 shadow-sm overflow-hidden flex-shrink-0 border-2 border-white">
+                        <img src="avatar.png" alt="Avatar" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <i class="fa-solid fa-gamepad text-5xl hidden"></i>
+                    </div>
+
+                    <!-- Language Toggle -->
+                    <div onclick="toggleLang()" class="relative flex items-center bg-slate-100 p-1 rounded-full cursor-pointer w-[72px] h-[32px] shadow-inner select-none flex-shrink-0 mt-1">
+                        <div id="lang-slider" class="absolute left-1 w-[32px] h-[24px] bg-brand-500 rounded-full transition-transform duration-300 ease-in-out shadow-sm"></div>
+                        <div id="lang-ru-txt" class="relative z-10 w-1/2 text-center text-white text-[11px] font-bold transition-colors duration-300">RU</div>
+                        <div id="lang-en-txt" class="relative z-10 w-1/2 text-center text-slate-500 text-[11px] font-bold transition-colors duration-300">EN</div>
+                    </div>
+                </div>
+                
+                <!-- Name & Role -->
+                <h1 id="ui-name" class="text-3xl font-black tracking-tight text-slate-900 mb-1 leading-tight"></h1>
+                <p class="text-brand-600 font-bold mb-5 text-[14px] flex items-start gap-1.5 leading-snug">
+                    <i class="fa-solid fa-crosshairs mt-0.5"></i> <span id="ui-role"></span>
+                </p>
+                
+                <!-- Bio -->
+                <p id="ui-bio" class="text-slate-600 text-[14px] mb-6 leading-relaxed font-medium"></p>
+
+                <!-- Info Block (Location) -->
+                <div class="flex flex-col gap-2 mb-8" id="info-container">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Action Buttons (Grouped left, CV on the right) -->
+                <div class="flex items-center gap-2 mt-auto pt-6 border-t border-slate-100" id="social-links-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- ========================================== -->
+        <!-- RIGHT CONTENT AREA -->
+        <!-- ========================================== -->
+        <main class="w-full lg:w-2/3 xl:w-3/4 flex flex-col">
+            
+            <!-- NAVIGATION TABS -->
+            <nav class="flex space-x-2 sm:space-x-4 mb-6 bg-white/60 backdrop-blur p-2 rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+                <button onclick="switchTab('overview')" id="tab-overview" class="nav-tab px-5 py-2.5 rounded-lg text-[14px] font-bold transition-all bg-brand-500 text-white shadow flex-shrink-0">
+                    <i class="fa-solid fa-chart-pie mr-2"></i><span id="ui-tab1"></span>
+                </button>
+                <button onclick="switchTab('experience')" id="tab-experience" class="nav-tab px-5 py-2.5 rounded-lg text-[14px] font-bold text-slate-600 hover:bg-white hover:shadow-sm transition-all flex-shrink-0">
+                    <i class="fa-solid fa-briefcase mr-2"></i><span id="ui-tab2"></span>
+                </button>
+                <button onclick="switchTab('portfolio')" id="tab-portfolio" class="nav-tab px-5 py-2.5 rounded-lg text-[14px] font-bold text-slate-600 hover:bg-white hover:shadow-sm transition-all flex-shrink-0">
+                    <i class="fa-solid fa-layer-group mr-2"></i><span id="ui-tab3"></span>
+                </button>
+            </nav>
+
+            <!-- ============================== -->
+            <!-- TAB 1: OVERVIEW -->
+            <!-- ============================== -->
+            <section id="content-overview" class="tab-content fade-in space-y-6">
+                
+                <!-- TOP ROW -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Competencies Progress Bars -->
+                    <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-100 flex flex-col h-full">
+                        <h2 class="text-[17px] font-bold text-slate-800 mb-6 flex items-center" id="ui-comp-title"></h2>
+                        <div class="space-y-4 flex-1 flex flex-col justify-center" id="competencies-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Stats & Tools Column -->
+                    <div class="flex flex-col gap-6">
+                        <!-- Stats Grid 2x2 -->
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                            <h2 class="text-[17px] font-bold text-slate-800 mb-4 flex items-center" id="ui-stats-title"></h2>
+                            <div class="grid grid-cols-2 gap-3" id="stats-container">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        
+                        <!-- Tools List -->
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex-1">
+                            <h2 class="text-[17px] font-bold text-slate-800 mb-4 flex items-center" id="ui-tools-title"></h2>
+                            <div class="flex flex-wrap gap-2" id="tools-container">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM ROW: 3 Skills Columns -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="skills-columns">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- ============================== -->
+            <!-- TAB 2: EXPERIENCE -->
+            <!-- ============================== -->
+            <section id="content-experience" class="tab-content hidden fade-in h-[750px]">
+                <div class="liquid-glass flex flex-col md:flex-row h-full overflow-hidden !rounded-2xl">
+                    <div class="w-full md:w-5/12 border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50/50 overflow-y-auto p-4 lg:p-6 relative">
+                        <div class="absolute left-[39px] lg:left-[47px] top-8 bottom-8 w-0.5 bg-slate-200 z-0"></div>
+                        <div id="exp-list" class="flex flex-col space-y-2 relative z-10"></div>
+                    </div>
+                    <div class="w-full md:w-7/12 p-6 lg:p-8 overflow-y-auto bg-white/90" id="exp-details"></div>
+                </div>
+            </section>
+
+            <!-- ============================== -->
+            <!-- TAB 3: PORTFOLIO -->
+            <!-- ============================== -->
+            <section id="content-portfolio" class="tab-content hidden fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="portfolio-grid"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC & DATA -->
+    <!-- ========================================== -->
+    <script>
+        // --- 1. DATA SOURCE ---
+const RESUME_DATA = {
+            profile: {
+                name: { ru: "Малышко Максим", en: "Maxim Malyshko" },
+                role: { ru: "Lead GD | Senior GD", en: "Lead GD | Senior GD" },
+                bio: { 
+                    ru: "Опытный геймдизайнер с глубоким инженерным бэкграундом (C++, UE5, Unity). Управляю командами, чтобы превращать видение в успешные продукты.", 
+                    en: "Experienced Game Designer with an engineering background (C++, UE5, Unity). I manage teams to turn vision into successful products." 
+                },
+                info: [
+                    //{ icon: "fa-solid fa-location-dot", text: { ru: "Санкт-Петербург, Россия", en: "Saint-Peterburg, Russia" } }
+                ],
+                links: [
+                    { icon: "fa-brands fa-linkedin-in", url: "https://www.linkedin.com/in/maxmin10" },
+                    { icon: "fa-brands fa-telegram", url: "https://t.me/maxmin10" },
+                    { icon: "fa-solid fa-envelope", url: "mailto:didgai.1997@gmail.com" },
+                    { icon: "fa-solid fa-file-pdf", url: "./CV-Malyshko-Maxim.pdf", download: true }
+                ],
+                ui: {
+                    tab1: { ru: "Обзор", en: "Overview" },
+                    tab2: { ru: "Опыт работы", en: "Experience" },
+                    tab3: { ru: "Портфолио", en: "Portfolio" },
+                    compTitle: { ru: "Профиль компетенций", en: "Core Competencies" },
+                    statsTitle: { ru: "Статистика", en: "Key Metrics" },
+                    toolsTitle: { ru: "Инструментарий", en: "Toolbox" },
+                    currentJob: { ru: "ТЕКУЩЕЕ", en: "CURRENT" },
+                    achievements: { ru: "Ключевые задачи", en: "Key Responsibilities" },
+                    viewLink: { ru: "Ссылка", en: "Link" }
+                }
+            },
+            
+            // Statistics Block
+            stats: [
+                { value: "6+", label: { ru: "Лет опыта", en: "Years Exp." } },
+                { value: "AA/AAA", label: { ru: "Уровень", en: "Expertise" } },
+                { value: "Lead / PO", label: { ru: "Опыт", en: "Experience" } }
+            ],
+
+            // Toolbox Tags
+            tools: {
+                ru: ["Unity", "Unreal Engine 5", "C#", "C++", "Jira / Confluence", "Figma", "Machinations"],
+                en: ["Unity", "Unreal Engine 5", "C#", "C++", "Jira / Confluence", "Figma", "Machinations"]
+            },
+
+            // Core Competencies
+            competencies: [
+                { value: 95, label: { ru: "Системный дизайн", en: "System Design" } },
+                { value: 90, label: { ru: "Технические навыки", en: "Tech skills" } },
+                { value: 85, label: { ru: "Дизайн уровней", en: "Level Design" } },
+                { value: 85, label: { ru: "Нарратив", en: "Narrative" } },
+                { value: 75, label: { ru: "Менеджмент и управление", en: "Management / Lead" } },
+                { value: 60, label: { ru: "Экономика и баланс", en: "Economy / Balance" } }
+            ],
+
+            // Skills Breakdowns
+            skillsColumns: [
+                {
+                    icon: "fa-solid fa-briefcase",
+                    title: { ru: "Менеджмент", en: "Management" },
+                    items: {
+                        ru: ["Выстраивание пайплайнов", "Scrum / Agile", "Постановка и приоритизация задач", "QA Контроль", "Управление ГД"],
+                        en: ["Building pipelines", "Scrum / Agile", "Setting and prioritizing tasks", "QA Control", "GD Team Lead"]
+                    }
+                },
+                {
+                    icon: "fa-solid fa-cubes",
+                    title: { ru: "Геймдизайн", en: "Game Design" },
+                    items: {
+                        ru: ["Системный дизайн", "Нарративный дизайн", "Левел-дизайн", "Прототипирование", "Декомпозиция игр"],
+                        en: ["System Design", "Narrative", "Level Design", "Prototyping", "Decomposition of the game"]
+                    }
+                },
+                {
+                    icon: "fa-solid fa-code",
+                    title: { ru: "Тех. база", en: "Engineering" },
+                    items: {
+                        ru: ["Написание и настройка систем", "Клиент-серверное взаимодействие", "Создание Шейдеров / VFX", "Работа с анимациями и моделями", "Применение GenAI"],
+                        en: ["Writing and configuring systems", "Client-server interaction", "Creating Shaders / VFX", "Working with animations and models", "Using GenAI"]
+                    }
+                }
+            ],
+
+            // Experience Timeline
+            experience: [
+                {
+                    id: "saber",
+                    isCurrent: true,
+                    company: "Saber Interactive",
+                    role: { ru: "Game Designer", en: "Game Designer" },
+                    period: { ru: "Февраль 2023 — Настоящее время", en: "Feb 2023 — Present" },
+                    logo: "./saber-logo.png",
+                    achievements: {
+                        ru: [
+                            "**Acting Project Owner:** Выступал Product Owner демо-версии с оценкой 92% на Steam.",
+                            "**Feature Leadership:** Работал от идеи до реализации (миссии, ИИ-системы, баланс) в самые критичные моменты.",
+                            "**Product Management:** Разработал стратегию и контент-план для крупных сюжетных DLC.",
+                            "**Маркетинг:** Собрал команду и создал маркетинговые материалы по запросу продюсера."
+                        ],
+                        en: [
+                            "**Acting Project Owner:** Acted as Product Owner for a demo version (92% Steam rating).",
+                            "**Feature Leadership:** Handled ideation to implementation for missions, AI, and balance during critical phases.",
+                            "**Product Management:** Developed strategy and content plan for major story DLCs.",
+                            "**Marketing:** Assembled a team to create marketing materials upon producer's request."
+                        ]
+                    }
+                },
+                {
+                    id: "koala-tech",
+                    isCurrent: true,
+                    company: "Siberia Koala",
+                    role: { ru: "Technical Game Designer (part-time)", en: "Technical Game Designer (part-time)" },
+                    period: { ru: "Сентябрь 2024 — Настоящее время", en: "Sep 2024 — Present" },
+                    logo: "fa-solid fa-code-branch",
+                    achievements: {
+                        ru: [
+                            "Выстроил систему сетевого мультиплеера (PVP/PVE) с использованием GAS для Steal Out.",
+                            "Разработал всю техническую часть проекта 'Going my way?' на Unreal Engine 5 (C++/BP).",
+                            "Создал кастомный инструментарий для арт-отдела."
+                        ],
+                        en: [
+                            "Built networked multiplayer (PVP/PVE) using GAS for 'Steal Out'.",
+                            "Developed all technical architecture for 'Going my way?' on UE5 (C++/BP).",
+                            "Created custom toolsets for the art department."
+                        ]
+                    }
+                },
+                {
+                    id: "koala-lead",
+                    isCurrent: false,
+                    company: "Siberia Koala",
+                    role: { ru: "Lead Game Designer / Product Owner", en: "Lead Game Designer / Product Owner" },
+                    period: { ru: "Сентябрь 2021 — Декабрь 2022", en: "Sep 2021 — Dec 2022" },
+                    logo: "fa-solid fa-chess-knight",
+                    achievements: {
+                        ru: [
+                            "Управлял разработкой нескольких проектов от RoadMap до Milestones.",
+                            "Внедрил Agile/Scrum в команде из 20 человек (скрам-мастер).",
+                            "Выстроил процессы для отделов Development, 2D, 3D и Narrative."
+                        ],
+                        en: [
+                            "Managed multiple projects from RoadMap to Milestones.",
+                            "Implemented Agile/Scrum for a 20-person team as Scrum Master.",
+                            "Established workflows for Development, 2D, 3D, and Narrative departments."
+                        ]
+                    }
+                },
+                {
+                    id: "koala-dev",
+                    isCurrent: false,
+                    company: "Siberia Koala",
+                    role: { ru: "Lead Developer", en: "Lead Developer" },
+                    period: { ru: "Апрель 2021 — Декабрь 2021", en: "Apr 2021 — Dec 2021" },
+                    logo: "fa-solid fa-laptop-code",
+                    achievements: {
+                        ru: [
+                            "Успешно довел проект 'Amazing Superhero Squad' до коммерческого релиза.",
+                            "Делегировал задачи программистам, разрабатывал инструменты для ГД."
+                        ],
+                        en: [
+                            "Successfully shipped 'Amazing Superhero Squad' to commercial release.",
+                            "Delegated tasks to programmers, developed GD tools."
+                        ]
+                    }
+                },
+                {
+                    id: "early",
+                    isCurrent: false,
+                    company: "JoyCraftGames & Nice&Easy",
+                    role: { ru: "Unity Programmer", en: "Unity Programmer" },
+                    period: { ru: "2018 — 2021", en: "2018 — 2021" },
+                    logo: "fa-brands fa-unity",
+                    achievements: {
+                        ru: [
+                            "JoyCraftGames: Создавал кастомные инструменты на Unity для мобильных гонок.",
+                            "Nice&Easy: Разрабатывал клиент-серверные решения для MMO на Unity."
+                        ],
+                        en: [
+                            "JoyCraftGames: Created custom Unity tools for mobile racing games.",
+                            "Nice&Easy: Developed client-server solutions for a Unity MMO."
+                        ]
+                    }
+                }
+            ],
+
+            // Portfolio Projects
+            portfolio: [
+                {
+                    title: "Docked",
+                    tags: ["AA/AAA", "Unity", "PC", "Consoles"],
+                    image: "docked-cover.jpg",
+                    fallbackColor: "bg-slate-800",
+                    desc: {
+                        ru: "Масштабный симулятор портовой техники",
+                        en: "Large-scale port machinery simulator"
+                    },
+                    link: "https://store.steampowered.com/app/2487300/Docked/"
+                },
+                {
+                    title: "Going my way?",
+                    tags: ["Indie", "UE5", "PC"],
+                    image: "goingmyway-cover.jpg",
+                    fallbackColor: "bg-indigo-900",
+                    desc: {
+                        ru: "Инди-проект про работу проводником в странном мире",
+                        en: "Indie project about a train conductor"
+                    },
+                    link: "https://store.steampowered.com/app/4601470/Going_my_way/"
+                },
+                {
+                    title: "Steal Out",
+                    tags: ["Indie", "UE5", "Party Game"],
+                    image: "stealout-cover.jpg",
+                    fallbackColor: "bg-rose-900",
+                    desc: {
+                        ru: "Проект про ограбления с друзьями",
+                        en: "Heist game with friends"
+                    },
+                    link: "https://store.steampowered.com/app/3698900/Steal_Out/"
+                },
+                {
+                    title: "Amazing Superhero Squad",
+                    tags: ["Indie", "Unity", "2D Simulator"],
+                    image: "ass-cover.jpg",
+                    fallbackColor: "bg-cyan-900",
+                    desc: {
+                        ru: "2D симулятор корпорации супергероев",
+                        en: "2D superhero corporation simulator"
+                    },
+                    link: "https://store.steampowered.com/app/1690270/Amazing_Superhero_Squad/"
+                }
+            ]
+        };
+
+
+        // --- 2. STATE ---
+        let currentLang = 'ru';
+
+        // --- 3. INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderApp();
+            selectExperience(RESUME_DATA.experience[0].id);
+        });
+
+        // --- 4. LANGUAGE TOGGLE LOGIC ---
+        function toggleLang() {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            
+            const slider = document.getElementById('lang-slider');
+            const txtRu = document.getElementById('lang-ru-txt');
+            const txtEn = document.getElementById('lang-en-txt');
+
+            if (currentLang === 'en') {
+                slider.style.transform = 'translateX(32px)';
+                txtRu.classList.replace('text-white', 'text-slate-500');
+                txtEn.classList.replace('text-slate-500', 'text-white');
+            } else {
+                slider.style.transform = 'translateX(0px)';
+                txtRu.classList.replace('text-slate-500', 'text-white');
+                txtEn.classList.replace('text-white', 'text-slate-500');
+            }
+
+            // ИСПРАВЛЕНИЕ БАГА #2: Запоминаем текущий открытый опыт ДО рендера
+            const selectedExp = document.querySelector('.exp-item.selected-exp');
+            const activeExpId = selectedExp ? selectedExp.getAttribute('data-id') : null;
+
+            renderApp();
+            
+            // Восстанавливаем открытый опыт с новым переводом
+            if(activeExpId) {
+                selectExperience(activeExpId, false);
+            }
+        }
+
+        // --- 5. CORE RENDER LOGIC ---
+        function renderApp() {
+            const data = RESUME_DATA;
+            const lang = currentLang;
+
+            // Static Elements
+            setElementText('ui-name', data.profile.name[lang]);
+            setElementText('ui-role', data.profile.role[lang]);
+            setElementText('ui-bio', data.profile.bio[lang]);
+            setElementText('ui-tab1', data.profile.ui.tab1[lang]);
+            setElementText('ui-tab2', data.profile.ui.tab2[lang]);
+            setElementText('ui-tab3', data.profile.ui.tab3[lang]);
+
+            // Profile Location
+            document.getElementById('info-container').innerHTML = data.profile.info.map(i => `
+                <div class="flex items-center text-slate-600 text-[14px]">
+                    <i class="${i.icon} w-6 text-brand-500 text-center"></i><span class="ml-1">${i.text[lang]}</span>
+                </div>
+            `).join('');
+
+            // ИСПРАВЛЕНИЕ БАГА #1: Кнопки идут слева направо, CV уходит вправо (ml-auto) и выделяется
+            document.getElementById('social-links-container').innerHTML = data.profile.links.map(link => {
+                if(link.download) {
+                    return `<a href="${link.url}" download class="ml-auto px-4 h-10 rounded-xl bg-brand-50 text-brand-600 font-bold flex items-center justify-center hover:bg-brand-500 hover:text-white border border-brand-100 transition-all shadow-sm text-sm whitespace-nowrap"><i class="${link.icon} mr-2"></i> CV</a>`;
+                }
+                return `<a href="${link.url}" target="_blank" class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-brand-500 hover:text-white transition-all shadow-sm flex-shrink-0"><i class="${link.icon}"></i></a>`;
+            }).join('');
+
+            // Overview Titles
+            document.getElementById('ui-comp-title').innerHTML = `<i class="fa-solid fa-ranking-star text-brand-500 mr-2"></i> ${data.profile.ui.compTitle[lang]}`;
+            document.getElementById('ui-stats-title').innerHTML = `<i class="fa-solid fa-bolt text-brand-500 mr-2"></i> ${data.profile.ui.statsTitle[lang]}`;
+            document.getElementById('ui-tools-title').innerHTML = `<i class="fa-solid fa-toolbox text-brand-500 mr-2"></i> ${data.profile.ui.toolsTitle[lang]}`;
+
+            // Competencies Bars
+            document.getElementById('competencies-container').innerHTML = data.competencies.map(comp => `
+                <div class="w-full">
+                    <div class="flex justify-between items-end mb-1.5">
+                        <span class="text-[13px] font-bold text-slate-700 tracking-wide">${comp.label[lang]}</span>
+                        <span class="text-[12px] font-bold text-brand-500">${comp.value}%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-brand-500 h-full rounded-full transition-all duration-1000 ease-out" style="width: 0%" data-width="${comp.value}%"></div>
+                    </div>
+                </div>
+            `).join('');
+            
+            setTimeout(() => {
+                document.querySelectorAll('#competencies-container [data-width]').forEach(el => {
+                    el.style.width = el.getAttribute('data-width');
+                });
+            }, 50);
+
+            // Stats
+            document.getElementById('stats-container').innerHTML = data.stats.map(stat => `
+                <div class="bg-slate-50 rounded-xl p-3 text-center border border-slate-100 flex flex-col justify-center h-[76px]">
+                    <div class="text-[22px] font-black text-brand-500 mb-0.5 leading-none">${stat.value}</div>
+                    <div class="text-[9px] uppercase font-bold text-slate-500 tracking-wider leading-tight mt-1">${stat.label[lang]}</div>
+                </div>
+            `).join('');
+
+            // Tools
+            document.getElementById('tools-container').innerHTML = data.tools[lang].map(tool => `
+                <span class="px-3 py-1.5 text-[12px] font-semibold bg-[#f0fcfc] text-brand-600 border border-brand-100 rounded-lg whitespace-nowrap">${tool}</span>
+            `).join('');
+
+            // Skills Columns
+            document.getElementById('skills-columns').innerHTML = data.skillsColumns.map(col => `
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-800 mb-3 text-[14px] flex items-center border-b border-slate-100 pb-2">
+                        <i class="${col.icon} text-brand-500 mr-2"></i> ${col.title[lang]}
+                    </h3>
+                    <ul class="space-y-2">
+                        ${col.items[lang].map(item => `
+                            <li class="flex items-center text-slate-600 text-[13px]">
+                                <i class="fa-solid fa-check text-brand-400 mr-2 text-[10px]"></i> ${item}
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            // Experience List
+            document.getElementById('exp-list').innerHTML = data.experience.map(exp => `
+                <div onclick="selectExperience('${exp.id}')" data-id="${exp.id}" id="exp-item-${exp.id}" 
+                     class="exp-item group relative p-4 pl-12 cursor-pointer transition-all rounded-xl hover:bg-white border border-transparent hover:border-slate-200 hover:shadow-sm">
+                    <div class="absolute left-[13px] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-[3px] border-white z-20 transition-all duration-300
+                                ${exp.isCurrent ? 'bg-brand-500 shadow-[0_0_10px_rgba(19,154,156,0.5)] animate-pulse-slow' : 'bg-slate-300 group-hover:bg-brand-400'}">
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-[14px] leading-tight group-hover:text-brand-600 transition-colors">${exp.company}</h3>
+                    <p class="text-[12px] text-slate-500 font-medium mt-1">${exp.period[lang]}</p>
+                </div>
+            `).join('');
+
+            // Portfolio Grid
+            document.getElementById('portfolio-grid').innerHTML = data.portfolio.map(proj => `
+                <a href="${proj.link}" target="_blank" class="group flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300 block">
+                    <div class="h-48 w-full relative overflow-hidden shrink-0 ${proj.fallbackColor}">
+                        <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" onerror="this.style.display='none'">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-20">
+                            ${proj.tags.map(tag => `<span class="px-2 py-0.5 text-[10px] font-black tracking-wider bg-slate-900/80 backdrop-blur text-white rounded uppercase shadow-sm">${tag}</span>`).join('')}
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent z-10 pointer-events-none"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col relative z-20">
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors mb-2">${proj.title}</h3>
+                        <p class="text-slate-600 text-[13px] leading-relaxed mb-4">${proj.desc[lang]}</p>
+                        <div class="mt-auto pt-4 border-t border-slate-100 text-brand-500 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            ${data.profile.ui.viewLink[lang]} <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        // --- 6. TIMELINE & DETAIL VIEW LOGIC ---
+        function selectExperience(id, animate = true) {
+            document.querySelectorAll('.exp-item').forEach(item => {
+                item.classList.remove('selected-exp', 'bg-white', 'border-slate-200', 'shadow-sm');
+                const dot = item.querySelector('.rounded-full');
+                if(!item.innerHTML.includes('animate-pulse-slow')) {
+                    dot.classList.remove('bg-brand-500', 'scale-125');
+                    dot.classList.add('bg-slate-300');
+                }
+            });
+
+            const selectedItem = document.getElementById(`exp-item-${id}`);
+            if(selectedItem) {
+                selectedItem.classList.add('selected-exp', 'bg-white', 'border-slate-200', 'shadow-sm');
+                const dot = selectedItem.querySelector('.rounded-full');
+                dot.classList.remove('bg-slate-300');
+                dot.classList.add('bg-brand-500', 'scale-125');
+            }
+
+            const exp = RESUME_DATA.experience.find(e => e.id === id);
+            const lang = currentLang;
+
+	    // Проверяем, путь ли это к картинке (содержит точку или слеш) или иконка FontAwesome
+            const isImage = exp.logo.includes('.') || exp.logo.includes('/');
+            const logoHTML = isImage 
+                ? `<img src="${exp.logo}" alt="Logo" class="w-full h-full object-cover" />` 
+                : `<i class="${exp.logo} text-xl"></i>`;
+            
+            document.getElementById('exp-details').innerHTML = `
+                <div class="${animate ? 'fade-in' : ''}">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-[#f0fcfc] text-brand-500 flex items-center justify-center border border-brand-100 shadow-sm flex-shrink-0 overflow-hidden">
+                            ${logoHTML}
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-black text-slate-900 leading-none">${exp.company}</h2>
+                            ${exp.isCurrent ? `<span class="inline-block mt-1 px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-brand-500 text-white shadow-sm">${RESUME_DATA.profile.ui.currentJob[lang]}</span>` : ''}
+                        </div>
+                    </div>
+                    <h3 class="text-[16px] font-bold text-brand-600 mb-2">${exp.role[lang]}</h3>
+                    <p class="text-[12px] font-semibold text-slate-500 mb-6 bg-slate-100 inline-block px-3 py-1 rounded-md border border-slate-200">${exp.period[lang]}</p>
+                    <h4 class="font-bold text-slate-900 mb-4 uppercase tracking-widest text-[11px] flex items-center border-b border-slate-100 pb-2">
+                        <i class="fa-solid fa-list-check mr-2 text-brand-500"></i> ${RESUME_DATA.profile.ui.achievements[lang]}
+                    </h4>
+                    <ul class="space-y-3">
+                        ${exp.achievements[lang].map(ach => {
+                            const formattedText = ach.replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900 font-bold">$1</strong>');
+                            return `<li class="flex items-start text-slate-600 text-[14px] leading-relaxed"><i class="fa-solid fa-angle-right text-brand-400 mt-1.5 mr-2 text-[10px] flex-shrink-0"></i><span>${formattedText}</span></li>`;
+                        }).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+
+        // --- 7. TABS NAVIGATION LOGIC ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-brand-500', 'text-white', 'shadow');
+                btn.classList.add('text-slate-600', 'hover:bg-white', 'hover:shadow-sm');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-white', 'hover:shadow-sm');
+            activeBtn.classList.add('bg-brand-500', 'text-white', 'shadow');
+
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('fade-in');
+            });
+            const activeContent = document.getElementById(`content-${tabId}`);
+            activeContent.classList.remove('hidden');
+            setTimeout(() => activeContent.classList.add('fade-in'), 10);
+        }
+
+        // --- 8. UTILS ---
+        function setElementText(id, text) {
+            const el = document.getElementById(id);
+            if(el) el.textContent = text;
+        }
+    </script>
+</body>
+</html>
