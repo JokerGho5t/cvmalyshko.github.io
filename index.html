@@ -45,7 +45,7 @@
             overflow-x: hidden;
         }
 
-        /* Glassmorphism for main cards */
+        /* Glass morphism for main cards */
         .liquid-glass {
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
@@ -69,7 +69,7 @@
 </head>
 <body class="font-sans antialiased selection:bg-brand-200 selection:text-brand-900">
 
-    <!-- ФОНОВЫЕ АНИМАЦИИ (Blobs) -->
+    <!-- BACKGROUND ANIMATIONS (Blobs) -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
         <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-cyan-200/40 rounded-full mix-blend-multiply filter blur-[100px] animate-blob"></div>
         <div class="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] bg-teal-100/40 rounded-full mix-blend-multiply filter blur-[100px] animate-blob" style="animation-delay: 2s;"></div>
@@ -218,7 +218,7 @@ const RESUME_DATA = {
                     en: "Experienced Game Designer with an engineering background (C++, UE5, Unity). I manage teams to turn vision into successful products." 
                 },
                 info: [
-                    //{ icon: "fa-solid fa-location-dot", text: { ru: "Санкт-Петербург, Россия", en: "Saint-Peterburg, Russia" } }
+                    //{ icon: "fa-solid fa-location-dot", text: { ru: "Санкт-Петербург, Россия", en: "Saint-Petersburg, Russia" } }
                 ],
                 links: [
                     { icon: "fa-brands fa-linkedin-in", url: "https://www.linkedin.com/in/maxmin10" },
@@ -248,8 +248,8 @@ const RESUME_DATA = {
 
             // Toolbox Tags
             tools: {
-                ru: ["Unity", "Unreal Engine 5", "C#", "C++", "Jira / Confluence", "Figma", "Machinations"],
-                en: ["Unity", "Unreal Engine 5", "C#", "C++", "Jira / Confluence", "Figma", "Machinations"]
+                ru: ["Unity", "Unreal Engine 4/5", "C#", "C++", "Jira / Confluence", "Figma", "Machinations", "Miro", "Gemini", "Higsgsfield"],
+                en: ["Unity", "Unreal Engine 4/5", "C#", "C++", "Jira / Confluence", "Figma", "Machinations", "Miro", "Gemini", "Higsgsfield"],
             },
 
             // Core Competencies
@@ -302,13 +302,13 @@ const RESUME_DATA = {
                     achievements: {
                         ru: [
                             "**Acting Project Owner:** Выступал Product Owner демо-версии с оценкой 92% на Steam.",
-                            "**Feature Leadership:** Работал от идеи до реализации (миссии, ИИ-системы, баланс) в самые критичные моменты.",
+                            "**Feature Leadership:** Работал от идеи до реализации (миссии, ИИ-системы, катсцены, баланс) в самые критичные моменты.",
                             "**Product Management:** Разработал стратегию и контент-план для крупных сюжетных DLC.",
                             "**Маркетинг:** Собрал команду и создал маркетинговые материалы по запросу продюсера."
                         ],
                         en: [
                             "**Acting Project Owner:** Acted as Product Owner for a demo version (92% Steam rating).",
-                            "**Feature Leadership:** Handled ideation to implementation for missions, AI, and balance during critical phases.",
+                            "**Feature Leadership:** Handled ideation to implementation for missions, AI, cutscenes and balance during critical phases.",
                             "**Product Management:** Developed strategy and content plan for major story DLCs.",
                             "**Marketing:** Assembled a team to create marketing materials upon producer's request."
                         ]
@@ -317,10 +317,10 @@ const RESUME_DATA = {
                 {
                     id: "koala-tech",
                     isCurrent: true,
-                    company: "Siberia Koala",
+                    company: "Siberian Koala",
                     role: { ru: "Technical Game Designer (part-time)", en: "Technical Game Designer (part-time)" },
                     period: { ru: "Сентябрь 2024 — Настоящее время", en: "Sep 2024 — Present" },
-                    logo: "fa-solid fa-code-branch",
+                    logo: "./koala-logo.png",
                     achievements: {
                         ru: [
                             "Выстроил систему сетевого мультиплеера (PVP/PVE) с использованием GAS для Steal Out.",
@@ -337,10 +337,10 @@ const RESUME_DATA = {
                 {
                     id: "koala-lead",
                     isCurrent: false,
-                    company: "Siberia Koala",
+                    company: "Siberian Koala",
                     role: { ru: "Lead Game Designer / Product Owner", en: "Lead Game Designer / Product Owner" },
                     period: { ru: "Сентябрь 2021 — Декабрь 2022", en: "Sep 2021 — Dec 2022" },
-                    logo: "fa-solid fa-chess-knight",
+                    logo: "./koala-logo.png",
                     achievements: {
                         ru: [
                             "Управлял разработкой нескольких проектов от RoadMap до Milestones.",
@@ -357,10 +357,10 @@ const RESUME_DATA = {
                 {
                     id: "koala-dev",
                     isCurrent: false,
-                    company: "Siberia Koala",
+                    company: "Siberian Koala",
                     role: { ru: "Lead Developer", en: "Lead Developer" },
                     period: { ru: "Апрель 2021 — Декабрь 2021", en: "Apr 2021 — Dec 2021" },
-                    logo: "fa-solid fa-laptop-code",
+                    logo: "./koala-logo.png",
                     achievements: {
                         ru: [
                             "Успешно довел проект 'Amazing Superhero Squad' до коммерческого релиза.",
@@ -396,7 +396,7 @@ const RESUME_DATA = {
             portfolio: [
                 {
                     title: "Docked",
-                    tags: ["AA/AAA", "Unity", "PC", "Consoles"],
+                    tags: ["Simulation", "AA/AAA", "Unity", "PC", "Consoles"],
                     image: "docked-cover.jpg",
                     fallbackColor: "bg-slate-800",
                     desc: {
@@ -407,7 +407,7 @@ const RESUME_DATA = {
                 },
                 {
                     title: "Going my way?",
-                    tags: ["Indie", "UE5", "PC"],
+                    tags: ["Narrative horror", "Indie", "UE5", "PC"],
                     image: "goingmyway-cover.jpg",
                     fallbackColor: "bg-indigo-900",
                     desc: {
@@ -418,7 +418,7 @@ const RESUME_DATA = {
                 },
                 {
                     title: "Steal Out",
-                    tags: ["Indie", "UE5", "Party Game"],
+                    tags: ["Party Game", "Indie", "UE5", "PC"],
                     image: "stealout-cover.jpg",
                     fallbackColor: "bg-rose-900",
                     desc: {
@@ -429,7 +429,7 @@ const RESUME_DATA = {
                 },
                 {
                     title: "Amazing Superhero Squad",
-                    tags: ["Indie", "Unity", "2D Simulator"],
+                    tags: ["Management", "Indie", "Unity", "PC", "Consoles"],
                     image: "ass-cover.jpg",
                     fallbackColor: "bg-cyan-900",
                     desc: {
@@ -469,13 +469,11 @@ const RESUME_DATA = {
                 txtEn.classList.replace('text-white', 'text-slate-500');
             }
 
-            // ИСПРАВЛЕНИЕ БАГА #2: Запоминаем текущий открытый опыт ДО рендера
             const selectedExp = document.querySelector('.exp-item.selected-exp');
             const activeExpId = selectedExp ? selectedExp.getAttribute('data-id') : null;
 
             renderApp();
             
-            // Восстанавливаем открытый опыт с новым переводом
             if(activeExpId) {
                 selectExperience(activeExpId, false);
             }
@@ -501,7 +499,6 @@ const RESUME_DATA = {
                 </div>
             `).join('');
 
-            // ИСПРАВЛЕНИЕ БАГА #1: Кнопки идут слева направо, CV уходит вправо (ml-auto) и выделяется
             document.getElementById('social-links-container').innerHTML = data.profile.links.map(link => {
                 if(link.download) {
                     return `<a href="${link.url}" download class="ml-auto px-4 h-10 rounded-xl bg-brand-50 text-brand-600 font-bold flex items-center justify-center hover:bg-brand-500 hover:text-white border border-brand-100 transition-all shadow-sm text-sm whitespace-nowrap"><i class="${link.icon} mr-2"></i> CV</a>`;
@@ -522,7 +519,7 @@ const RESUME_DATA = {
                         <span class="text-[12px] font-bold text-brand-500">${comp.value}%</span>
                     </div>
                     <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                        <div class="bg-brand-500 h-full rounded-full transition-all duration-1000 ease-out" style="width: 0%" data-width="${comp.value}%"></div>
+                        <div class="bg-brand-500 h-full rounded-full transition-all duration-1000 ease-out" style="width: 0" data-width="${comp.value}%"></div>
                     </div>
                 </div>
             `).join('');
@@ -617,7 +614,6 @@ const RESUME_DATA = {
             const exp = RESUME_DATA.experience.find(e => e.id === id);
             const lang = currentLang;
 
-	    // Проверяем, путь ли это к картинке (содержит точку или слеш) или иконка FontAwesome
             const isImage = exp.logo.includes('.') || exp.logo.includes('/');
             const logoHTML = isImage 
                 ? `<img src="${exp.logo}" alt="Logo" class="w-full h-full object-cover" />` 
